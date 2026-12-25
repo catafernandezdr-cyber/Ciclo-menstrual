@@ -123,7 +123,7 @@
   var IRREG_RANGE = 9;        // rango (max-min) que marca irregularidad
 
   var DEFAULTS = {
-    cata: { dates:[], ends:{}, durations:{}, supActive:false, supStart:"" },
+    cata: { dates:[], ends:{}, durations:{}, supActive:false, supStart:"", breakthrough:[] },
     juani:{ dates:[], ends:{}, durations:{}, supActive:false, supStart:"", breakthrough:[] }
   };
   // duración de una regla: término − inicio + 1 (ambos días contados); si no hay término,
@@ -314,15 +314,15 @@
 
     // ---- Predicción / supresión ----
     html+='<div class="card"><h2>Próxima menstruación</h2>';
-    if(isJuani){
+    if(true){ /* supresión disponible en ambos perfiles */
       html+='<div class="sup-ctrl"><input type="checkbox" id="supchk" '+(data.supActive?"checked":"")+'>'+
-            '<label for="supchk">Bajo progestágeno (supresión)</label>'+
+            '<label for="supchk">Anticonceptivo continuo (sin regla esperada)</label>'+
             '<input type="date" id="supstart" value="'+(data.supStart||"")+'" '+(data.supActive?"":"disabled")+'>'+
             (data.supActive?'<span class="pill">ciclo suspendido</span>':'')+'</div>';
     }
 
-    if(isJuani && data.supActive){
-      html+='<div class="banner sup"><b>Predicción suspendida.</b> Con progestágeno continuo desde '+
+    if(data.supActive){
+      html+='<div class="banner sup"><b>Predicción suspendida.</b> Con anticonceptivo continuo desde '+
         (data.supStart?fmt(parse(data.supStart)):"—")+', no se proyecta fecha por conteo de ciclos: '+
         'lo esperable es amenorrea o sangrado por disrupción (breakthrough), que no sigue el intervalo previo. '+
         'Registra abajo cualquier sangrado real en vez de predecirlo.</div>';

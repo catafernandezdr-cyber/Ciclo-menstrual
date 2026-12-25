@@ -1,6 +1,6 @@
 // Service worker: la página siempre intenta la versión más nueva cuando hay internet
 // (network-first para el HTML), y usa la copia guardada si está sin conexión.
-var CACHE="ciclo-v7";
+var CACHE="ciclo-v8";
 var ASSETS=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
 
 self.addEventListener("install",function(e){
